@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Avatar + Silkalar (Links)</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#9aa4b2;--accent:#1d9bf0}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#051025 0%, #07182a 100%);color:#e6eef8;margin:0;padding:24px}
+    .card{width:360px;max-width:95%;background:linear-gradient(180deg,rgba(255,255,255,0.02), rgba(0,0,0,0.06));border-radius:16px;padding:20px;box-shadow:0 8px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .top{display:flex;gap:14px;align-items:center}
+    .avatar{width:72px;height:72px;border-radius:50%;flex:0 0 72px;overflow:hidden;border:2px solid rgba(255,255,255,0.06)}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .info{flex:1}
+    .name{font-size:1.05rem;font-weight:700;margin:0}
+    .handle{color:var(--muted);font-size:0.87rem;margin-top:6px}
+    .bio{color:var(--muted);font-size:0.86rem;margin:14px 0 6px}
+
+    .links{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+    .link-btn{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.04));cursor:pointer;border:1px solid rgba(255,255,255,0.03);transition:transform .12s,box-shadow .12s}
+    .link-btn:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(13,20,30,0.5)}
+    .link-btn svg{width:20px;height:20px;flex:0 0 20px}
+    .link-label{font-size:0.95rem}
+    .full-row{grid-column:1/-1}
+
+    .small{font-size:0.8rem;color:var(--muted);margin-top:12px;text-align:center}
+
+    /* responsive */
+    @media (max-width:420px){.card{padding:16px}.links{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="card" id="profileCard">
+    <div class="top">
+      <div class="avatar">
+        <!-- Replace avatar.jpg with your Instagram avatar URL or keep local file named avatar.jpg -->
+        <img src="./img/image.png" alt="Avatar" id="avatarImg" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=72 height=72><rect width=\'100%\' height=\'100%\' fill=\'%230b1220\' /><text x=\'50%\' y=\'50%\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-size=28 fill=\'%23ffffff\'>A</text></svg>'">
+      </div>
+      <div class="info">
+        <p class="name" id="displayName">Nargiza</p>
+        <p class="handle" id="displayHandle">@MissNargiz</p>
+      </div>
+    </div>
+
+    <p class="bio" id="bioText">Profile description — qisqacha malumot.</p>
+
+    <!-- 6 silkalar (links). Qo'shish/ayirish oson: copy .link-btn element -->
+    <div class="links" id="linksGrid">
+      <div class="link-btn" data-link="https://instagram.com/miss_nargizturk_" data-type="external">
+        <!-- Instagram SVG -->
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+          <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.4"></rect>
+          <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.4"></circle>
+          <circle cx="18.2" cy="5.8" r="0.6" fill="currentColor"></circle>
+        </svg>
+        <span class="link-label">Instagram</span>
+      </div>
+
+      <div class="link-btn" data-link="https://t.me/miss_nargizturk" data-type="external">
+        <!-- Telegram SVG -->
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+          <path d="M22 3L2 12.5L8 15.5L10 21L13 16.5L21 22L22 3Z" stroke="currentColor" stroke-width="0.7" fill="currentColor"></path>
+        </svg>
+        <span class="link-label">Telegram</span>
+      </div>
+
+      <div class="link-btn" data-link="https://www.youtube.com/@NargizaAxmedova0/" data-type="external">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+          <rect x="2" y="5" width="20" height="14" rx="4" stroke="currentColor" stroke-width="1.2"></rect>
+          <path d="M10 9.5L16 12L10 14.5V9.5Z" fill="currentColor"></path>
+        </svg>
+        <span class="link-label">YouTube</span>
+      </div>
+
+      <!-- <div class="link-btn" data-link="mailto:nargizarustamova@gmail.com" data-type="external">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+          <path d="M3 7.5L12 13.2L21 7.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.2"></rect>
+        </svg>
+        <span class="link-label">Email</span>
+      </div> -->
+
+      <!-- <div class="link-btn" data-link="https://www.example.com" data-type="external">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.2"></circle>
+          <path d="M2 12h20M12 2v20" stroke="currentColor" stroke-width="1.2"></path>
+        </svg>
+        <span class="link-label">Website</span>
+      </div> -->
+
+      <!-- <div class="link-btn full-row" data-link="https://vm.tiktok.com/" data-type="external">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+          <path d="M9 3v10.5a3.5 3.5 0 1 0 3.5-3.5V4h4v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="link-label">TikTok</span>
+      </div>
+    </div> -->
+
+    <!-- <p class="small">Silkalarni tahrirlash uchun HTML faylda <code>data-link</code> atributini o'zgartiring.</p> -->
+  </div>
+
+  <script>
+    // JS: har bir knopkani bosganda yangi oynada ochsin
+    document.querySelectorAll('.link-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const url = btn.getAttribute('data-link') || '#';
+        // oddiy tekshiruv: t.me va instagram domenlari bo'lsa yangi oynada ochish
+        if(url === '#') return;
+        // agar mailto bo'lsa, location.assign ishlatish ham mumkin; shu yerda yangi oynada ochamiz
+        window.open(url, '_blank', 'noopener');
+      });
+    });
+
+    // Siz xohlasangiz quyidagi qatorlarni tahrirlab profile ma'lumotini dinamik qo'yishingiz mumkin
+    // document.getElementById('displayName').textContent = 'Abdulaziz Axmedov';
+    // document.getElementById('displayHandle').textContent = '@abdulaziz';
+    // document.getElementById('bioText').textContent = 'Bu mening Instagram profilim.';
+
+    // AVATAR: agar siz Instagram profil rasmiga to'g'ridan to'g'ri URL qo'ysangiz, rasm ko'rsatiladi.
+    // Masalan: document.getElementById('avatarImg').src = 'https://instagram.fexamplecdn.com/...jpg'
+
+  </script>
+</body>
+</html>
